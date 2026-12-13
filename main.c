@@ -181,6 +181,65 @@ void hapus_user(void)
     printf("user %s dihapus\n", target);
 }
 
+// fungsi ubah password
+void ubah_password(void)
+{
+    // minta username
+    char username[32];
+
+    printf("Masukkan Username: ");
+    fgets(username, sizeof(username), stdin);
+    username[strcspn(username, "\n")] = '\0';
+
+    // cari posisi username
+    int idx = cari_user(username);
+
+    if (idx == -1)
+    {
+        printf("User tidak ditemukan\n");
+        return;
+    }
+
+    // minta password lama
+    char password_lama[64];
+
+    printf("Masukkan Password Lama: ");
+    fgets(password_lama, sizeof(password_lama), stdin);
+    password_lama[strcspn(password_lama, "\n")] = '\0';
+
+    // membandingkan dengan password yang yang tersimpan
+    if (strcmp(users[idx].password, password_lama) != 0)
+    {
+        printf("Password tidak sesuai\n");
+        return;
+    }
+
+    // minta password baru
+    char password_baru[64];
+
+    printf("Masukkan password baru: ");
+    fgets(password_baru, sizeof(password_baru), stdin);
+    password_baru[strcspn(password_baru, "\n")] = '\0';
+
+    // konfirmasi password baru
+    char konfirmasi[64];
+
+    printf("Konfirmasi Ulang Password: ");
+    fgets(konfirmasi, sizeof(konfirmasi), stdin);
+    konfirmasi[strcspn(konfirmasi, "\n")] = '\0';
+
+    // cek kecocokan password baru dan konfirmasi ulang
+    if (strcmp(password_baru, konfirmasi) != 0)
+    {
+        printf("Password Tidak Cocok\n");
+        return;
+    }
+
+    // simpan
+    strcpy(users[idx].password, password_baru);
+    printf("Password berhasil disimpan\n");
+}
+
 // run proggram
 int main(void)
 {
@@ -188,12 +247,13 @@ int main(void)
 
     while (1)
     {
-        printf("\n1. Registrasi\n2. Login\n3. Lihat Data\n4. Hapus User\n0. "
+        printf("\n1. Registrasi\n2. Login\n3. Lihat Data\n4. Hapus User\n5. "
+               "Ubah Password\n0. "
                "Keluar\nPilih "
                "Nomor: ");
         if (scanf("%d", &pilihan) != 1)
         {
-            printf("Pilih nomor '1', '2', '3' atau '0'");
+            printf("Pilih nomor '1', '2', '3', '4', '5' atau '0'");
             buang_sisa_input();
             continue;
         };
@@ -206,11 +266,13 @@ int main(void)
             lihat_semua();
         else if (pilihan == 4)
             hapus_user();
+        else if (pilihan == 5)
+            ubah_password();
         else if (pilihan == 0)
             break;
         else
         {
-            printf("Pilih nomor '1', '2', '3', '4' atau '0'");
+            printf("Pilih nomor '1', '2', '3', '4', '5' atau '0'");
         }
     }
 
