@@ -85,6 +85,8 @@ void registrasi(void) // void awal : Tidak mengembalikan hasil
         return;
     }
 
+    // note : kemungkinan bug di fgets
+
     printf("Username: "); // cetak username
     fgets(users[jumlah].username, sizeof(users[jumlah].username), stdin);
     users[jumlah].username[strcspn(users[jumlah].username, "\n")] = '\0';
@@ -108,17 +110,61 @@ void lihat_semua(void)
 }
 /*menyimpan data dan menampilkannya sebanyak putaran dari isi*/
 
+// fungsi cari user
+int cari_user(const char *username)
+{
+    for (int i = 0; i < jumlah; i++)
+    {
+        if (strcmp(users[i].username, username) == 0)
+            return i;
+    }
+    return -1;
+}
+
+// fungsi login
+
+void login(void)
+{
+
+    char input_user[32];
+    char input_pass[64];
+
+    printf("Username: ");
+    fgets(input_user, sizeof(input_user), stdin);
+    input_user[strcspn(input_user, "\n")] = '\0';
+
+    printf("Password: ");
+    fgets(input_pass, sizeof(input_pass), stdin);
+    input_pass[strcspn(input_pass, "\n")] = '\0';
+
+    int idx = cari_user(input_user);
+
+    if (idx == -1)
+    {
+        printf("Login gagal: username tidak ditemukan.\n");
+        return;
+    }
+
+    if (strcmp(users[idx].password, input_pass) != 0)
+    {
+        printf("Login Gagal: Password Salah\n");
+        return;
+    }
+
+    printf("Login Berhasil, Selamat datang\n");
+}
+
 int main(void)
 {
     int pilihan = 0;
 
     while (1)
     {
-        printf("\n1. Registrasi\n2. Lihat Data \n0. Keluar\nPilih "
+        printf("\n1. Registrasi\n2. Login\n3. Lihat Data \n0. Keluar\nPilih "
                "Nomor: ");
         if (scanf("%d", &pilihan) != 1)
         {
-            printf("Pilih nomor '1' atau '2' atau '0'");
+            printf("Pilih nomor '1', '2', '3' atau '0'");
             buang_sisa_input();
             continue;
         };
@@ -126,12 +172,14 @@ int main(void)
         if (pilihan == 1)
             registrasi();
         else if (pilihan == 2)
+            login();
+        else if (pilihan == 3)
             lihat_semua();
         else if (pilihan == 0)
             break;
         else
         {
-            printf("Pilih nomor '1' atau '2' atau '0'\n");
+            printf("Pilih nomor '1', '2', '3' atau '0'");
         }
     }
 
