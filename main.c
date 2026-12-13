@@ -154,13 +154,42 @@ void login(void)
     printf("Login Berhasil, Selamat datang\n");
 }
 
+// fungsi hapus user
+void hapus_user(void)
+{
+    char target[32];
+
+    printf("Username dihapus: ");
+    fgets(target, sizeof(target), stdin);
+    target[strcspn(target, "\n")] = '\0';
+
+    int idx = cari_user(target);
+
+    if (idx == -1)
+    {
+
+        printf("User tidak ditemukan\n");
+        return;
+    }
+
+    for (int i = idx; i < jumlah - 1; i++)
+    {
+        users[i] = users[i + 1];
+    }
+    jumlah--;
+
+    printf("user %s dihapus\n", target);
+}
+
+// run proggram
 int main(void)
 {
     int pilihan = 0;
 
     while (1)
     {
-        printf("\n1. Registrasi\n2. Login\n3. Lihat Data \n0. Keluar\nPilih "
+        printf("\n1. Registrasi\n2. Login\n3. Lihat Data\n4. Hapus User\n0. "
+               "Keluar\nPilih "
                "Nomor: ");
         if (scanf("%d", &pilihan) != 1)
         {
@@ -175,11 +204,13 @@ int main(void)
             login();
         else if (pilihan == 3)
             lihat_semua();
+        else if (pilihan == 4)
+            hapus_user();
         else if (pilihan == 0)
             break;
         else
         {
-            printf("Pilih nomor '1', '2', '3' atau '0'");
+            printf("Pilih nomor '1', '2', '3', '4' atau '0'");
         }
     }
 
